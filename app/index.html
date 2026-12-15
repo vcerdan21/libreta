@@ -1219,7 +1219,7 @@ function openSettings() {
   <div class="sect"><h4>Copia de seguridad</h4>
     <div class="two"><button class="btn ghostb" id="bkExport">Descargar copia</button><button class="btn ghostb" id="bkImport">Cargar copia</button></div>
     <input type="file" id="bkFile" accept="application/json,.json" class="hidden"></div>
-  <p class="status" style="text-align:center">Libreta · versión 2.0</p>`, 'settings');
+  <p class="status" style="text-align:center">Libreta · versión 2.1</p>`, 'settings');
 }
 $('#shBody').addEventListener('click', async e => {
   if (sheetMode !== 'settings') return;
@@ -1417,7 +1417,7 @@ async function askNotify() {
 }
 async function notify(title, body, tag) {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
-  const opts = { body, tag, icon: 'icon-192.png', badge: 'icon-192.png', vibrate: [80, 40, 80] };
+  const opts = { body, tag, icon: 'icon-192.png', badge: 'badge-96.png', vibrate: [300, 150, 300, 150, 300], renotify: true };
   try {
     const reg = swReg || await navigator.serviceWorker?.getRegistration();
     if (reg) { await reg.showNotification(title, opts); return; }
